@@ -1,6 +1,32 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
-        example1();
+//        example1();
+        example2();
+    }
+
+    private static void example2() {
+        Card[] cards = {new Card(Suit.Diamonds, Rank.Queen),
+                        new Card(Suit.Hearts, Rank.King),
+                        new Card(Suit.Clubs, Rank.Nine)};
+        System.out.println("Arrays.toString(cards) = " + Arrays.toString(cards));
+
+        Card toFind = new Card(Suit.Clubs, Rank.Nine);
+        int k = Arrays.asList(cards).indexOf(toFind);
+        System.out.println("k = " + k); //k = 2
+
+        //Arrays.sort(cards);
+        //System.out.println("cards = " + Arrays.toString(cards));
+
+        ArrayList<Card> cardArrayList = new ArrayList<>(List.of(cards));
+        System.out.println("cardArrayList = " + cardArrayList);
+        cardArrayList.sort(Comparator.comparingInt(o -> o.getRank().ordinal()));
+        System.out.println("cardArrayList = " + cardArrayList);
+
     }
 
     private static void example1() {
